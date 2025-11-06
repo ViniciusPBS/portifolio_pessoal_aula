@@ -1,0 +1,281 @@
+body {
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* centraliza tudo dentro de uma Div */
+#posição {
+    width: 1000px;
+    height: 97%;
+}
+
+/* visual padrão */
+.caixa {
+    background-color: rgb(17, 17, 17);
+    border-radius: 7px;
+    opacity: 0;
+    /* começa invisível */
+    translate: 0 20px;
+    /* começa 20px abaixo (sem usar transform) */
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .4s ease;
+    animation: entrar .7s ease both;
+    /* anima e mantém o estado final */
+}
+
+/* animação de entrada */
+@keyframes entrar {
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.caixa:hover {
+    transform: translateY(-3px);
+    border: solid, 1px;
+    border-color: rgb(29, 194, 29);
+    box-shadow: 0px 0px 20px rgba(29, 194, 29, 1);
+}
+
+/* delays em cascata */
+#nome {animation-delay: .1s;}
+#redes{animation-delay: .2s;}
+#config{animation-delay: .3s;}
+#bio {animation-delay: .4s;}
+
+#bio {
+    position: absolute;
+    margin-left: 265px;
+    top: 8px;
+    height: 98%;
+    width: 735px;
+}
+
+.sobre {
+    margin-left: 20px;
+    font-size: 33px;
+}
+
+.perfil img {
+    height: 300px;
+    width: 300px;
+    border-radius: 10px;
+    margin-left: 30px;
+}
+
+/* icon html, css e js*/
+.icons {
+    top: 100px;
+    position: absolute;
+    margin-left:350px;
+    margin-bottom: 12px;
+    width: 40px;
+    height: 40px;
+   
+}
+#html {
+    margin-top: 60px;
+}
+#css{
+    margin-top: 120px;
+}
+
+
+/* texto posicionamento */
+#resumo {
+    position: absolute;
+    margin-left: 350px;
+    top: 260px;
+}
+p {
+    position: absolute;
+    margin-left: 400px;
+}
+#JS{
+top: 100px;
+}
+#HTML{
+top: 155px;
+}
+#CSS{
+top: 215px;
+}
+.projetos{
+    background-color: rgb(59, 55, 55) ;
+    width: 500px;
+    height: 300px;
+    margin-left: 17%;
+    margin-top: 13%;
+    border-radius: 7px;
+    text-align: center;
+}
+#imgProjeto{
+    width: 100%;
+    height: 94%;
+    border-radius: 7px;
+}
+
+/* Nome e logo */
+#nome {
+    height: 220px;
+    width: 250px;
+    font-size: 14px;
+
+}
+
+
+.Logo img {
+    margin-top: 13px;
+    margin-left: 55px;
+    width: 140px;
+    height: 140px;
+
+}
+
+.Nome {
+    width: 220px;
+    position: relative;
+    margin-top: 5px;
+    margin-left: 17PX;
+}
+
+/* contatos */
+#redes {
+    height: 85px;
+    width: 250px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.Iconsrede img {
+    width: 50px;
+    height: 50px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+/* configurações */
+#config {
+    height: 85px;
+    width: 250px;
+    margin-top: 15px;
+    align-items: center;
+
+}
+
+/* Botões config */
+#config {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#config button {
+    background: none;
+    border: 1px solid rgb(29, 194, 29);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#config button:hover {
+    background: rgb(29, 194, 29);
+    color: black;
+}
+
+/* Modo claro */
+body.light-mode {
+    background-color: white;
+    color: black;
+}
+body.light-mode .caixa {
+    background-color: white;
+}
+body.light-mode #config button {
+    border: 1px solid black;
+    color: black;
+}
+body.light-mode #config button:hover {
+    background: black;
+    color: white;
+}
+
+/* ===== SWITCH DARK/LIGHT ===== */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* trilho do switch */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+/* bolinha */
+.slider::before {
+    position: absolute;
+    content: "🌙";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: .4s;
+}
+
+/* quando ativado */
+input:checked + .slider {
+    background-color: #1dc21d;
+}
+
+input:checked + .slider::before {
+    transform: translateX(26px);
+    content: "☀️";
+}
+
+/* ===== BOTÃO DE LÍNGUA ===== */
+#langToggle {
+    background: none;
+    border: 1px solid rgb(29, 194, 29);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#langToggle:hover {
+    background: rgb(29, 194, 29);
+    color: black;
+}
+
+/* ===== MODO CLARO ===== */
+body.light-mode {
+    background-color: white;
+    color: black;
+}
+body.light-mode .caixa {
+    background-color: rgb(230, 230, 230);
+}

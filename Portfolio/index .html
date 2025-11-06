@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- centraliza tudo -->
+    <div id="posição">
+
+        <!-- barra lateral -->
+        <div id="nome" class="caixa">
+
+            <div class="Logo">
+                <img src="./img/logoV.png" alt="logoV">
+            </div>
+            <h1 class="Nome">Vinícius Pereira</h1>
+        </div>
+        <div id="redes" class="caixa">
+            <div class="Iconsrede">
+                <a href="https://github.com/ViniciusPBS"><img src="./img/github.png" alt="Icon Github"></a>
+                <a href="https://www.linkedin.com/in/vinicius-pereira-3b5028322/"><img src="./img/linkedin.png"
+                        alt="Icon linkedin"></a>
+                <a href=""><img src="./img/images.png" alt="Icon Email"></a>
+            </div>
+        </div>
+        <div id="config" class="caixa">
+            <!-- Botões -->
+            <button id="themeToggle">🌙 / ☀️</button>
+            <button id="langToggle">PT / EN</button>
+        </div>
+
+        <!-- centro -->
+        <div id="bio" class="caixa">
+            <section class="SobreMim">
+                <h1 class="sobre" data-pt="Sobre mim" data-en="About me">Sobre mim</h1>
+                <div class="perfil">
+                    <img src="./img/galinha-de-tênis.webp" alt="Foto de perfil">
+                </div>
+                <div>
+                    <img id="js" class="icons"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                        alt="JavaScript">
+                    <p id="JS">JavaScript</p>
+                    <img id="html" class="icons"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+                    <p id="HTML">HTML</p>
+                    <img id="css" class="icons"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                    <p id="CSS">CSS</p>
+                </div>
+
+                <p id="resumo" data-pt="Sou apaixonado por tecnologia e desenvolvimento web." 
+                   data-en="I am passionate about technology and web development.">
+                   Sou apaixonado por tecnologia e desenvolvimento web.
+                </p>
+                <div class="projetos">
+                    <span data-pt="Projeto" data-en="Project">Ultimo projeto</span>
+                    <br>
+                    <img id="imgProjeto" src="./img/galinha-de-tênis.webp" alt="Projeto">
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Código de leitura em Libras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+        // ---------- MODO CLARO/ESCURO ----------
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+        });
+
+        // ---------- TROCA DE IDIOMA ----------
+        const langToggle = document.getElementById("langToggle");
+        let currentLang = "pt";
+
+        langToggle.addEventListener("click", () => {
+            currentLang = currentLang === "pt" ? "en" : "pt";
+            document.querySelectorAll("[data-pt]").forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        });
+    </script>
+</body>
+
+</html>
